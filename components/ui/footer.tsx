@@ -1,50 +1,54 @@
-import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Link from "next/link";
-import type { SiteLinks } from "@/lib/cms";
+import { ArrowUp, ArrowUpRight, Asterisk } from "lucide-react";
+import { socialLinks } from "@/portfolio";
+import { CopyEmail } from "@/components/contact";
 
-type FooterProps = {
-  links: SiteLinks;
-};
-
-export function Footer({ links }: FooterProps) {
-  const { linkedin, github } = links;
+export function Footer() {
   return (
-    <footer
-      className="px-16 container mx-auto md:py-20 py-12 flex flex-col md:flex-row
-      text-muted-foreground justify-between items-start md:items-center"
-    >
-      <div className="md:flex gap-4 py-1 items-center hidden">
-        <Link href={github} target="_blank">
-          <FontAwesomeIcon
-            icon={faGithub}
-            className="h-[1.1rem] hover:text-foreground"
-          />
-        </Link>
-        <Link href={linkedin} target="_blank">
-          <FontAwesomeIcon
-            icon={faLinkedinIn}
-            className="h-5 hover:text-foreground"
-          />
-        </Link>
-      </div>
-      <p className="md:text-sm font-semibold md:font-normal">
-        Created with NextJS and Shadcn/ui, deployed on Vercel.
-      </p>
-      <p className="text-sm md:text-base md:font-semibold">by Tom Wang</p>
-      <div className="flex gap-3 py-1 items-center md:hidden">
-        <Link href={github} target="_blank">
-          <FontAwesomeIcon
-            icon={faGithub}
-            className="h-[1.1rem] hover:text-foreground"
-          />
-        </Link>
-        <Link href={linkedin} target="_blank">
-          <FontAwesomeIcon
-            icon={faLinkedinIn}
-            className="h-5 hover:text-foreground"
-          />
-        </Link>
+    <footer className="site-footer" id="contact">
+      <div className="page-width">
+        <div className="contact-topline">
+          <p className="eyebrow">
+            <span className="section-number">04</span> GOOD THINGS START WITH A
+            CONVERSATION
+          </p>
+          <Asterisk size={34} strokeWidth={1} />
+        </div>
+        <div className="contact-layout">
+          <h2>
+            Something in mind?
+            <br />
+            <em>Let’s make it happen.</em>
+          </h2>
+          <div className="contact-copy">
+            <p>
+              A project, a question, or just a hello —<br />
+              I’d be happy to hear from you.
+            </p>
+            <div className="email-row">
+              <a href={`mailto:${socialLinks.email}`}>
+                {socialLinks.email} <ArrowUpRight size={19} />
+              </a>
+              <CopyEmail />
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <a className="footer-signature" href="#main">
+            tom wang<span>.</span>
+          </a>
+          <p>Built with curiosity & a little Three.js.</p>
+          <div className="footer-links">
+            <a href={socialLinks.github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight size={12} />
+            </a>
+            <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <ArrowUpRight size={12} />
+            </a>
+            <a className="back-to-top" href="#main" aria-label="Back to top">
+              <ArrowUp size={17} />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -1,40 +1,36 @@
-# Portfolio
+# Tom Wang’s portfolio
 
-This is my portfolio containing my personal interests and experience. View demo [here](https://tomw.vercel.app)
+A personal workspace for robotics, useful software, and curiosity. Built with Next.js, React, TypeScript, and Three.js.
 
-<img width="1302" alt="image" src="https://github.com/user-attachments/assets/dd2fb995-4c74-46e6-be4a-d4e0d2299a5a" />
+## Develop
 
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+```sh
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local URL printed by Next.js. To verify and build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+bunx tsc --noEmit
+bun run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## The little room
 
-## Learn More
+The hero contains a procedural Three.js workspace. Click a numbered object or use the buttons below the scene to find its project. Drag to look around on desktop; touch screens retain normal page scrolling. The moon, pause, and reset controls change the room’s lighting, motion, and camera.
 
-To learn more about Next.js, take a look at the following resources:
+- `components/studio/create-studio.ts` builds the geometry, canvas textures, lighting, picking, and controls. It requires no downloaded models or external textures.
+- `components/studio/studio.tsx` loads the renderer near the viewport, presents accessible object controls, and connects objects to the project sections.
+- `components/studio/studio-illustration.tsx` provides an illustration during loading and if WebGL is unavailable or its context is lost.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The animation is capped at 30 fps, pauses offscreen and in hidden tabs, and starts paused for reduced-motion preferences. Pixel density is capped, chessboard and keyboard details use instancing, static shadows are cached, and GPU resources are released on unmount.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Content and styling
 
-## Deploy on Vercel
+- `portfolio.ts`: project descriptions, experience, and social links, based on the original portfolio and résumé.
+- `app/portfolio.css`: responsive layout and the paper, forest green, and terracotta palette.
+- `components/about.tsx`: personal introduction and education.
+- `public/resume.pdf`: the existing résumé, kept intact.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Geist and Geist Mono load from local font files. Project images use Next.js image optimization. PersonalNotes and chess visuals are labeled illustrations; the robotics and NaviGoose images show the actual projects.

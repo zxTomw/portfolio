@@ -1,43 +1,54 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
-import { getSiteSettings } from "@/lib/cms";
 import "../globals.css";
+import "../portfolio.css";
 
-const geistSans = localFont({
+const geist = localFont({
   src: "../fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+  variable: "--font-geist",
+  display: "swap",
+});
+const geistMono = localFont({
+  src: "../fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Tom's Portfolio",
-  description: "projects, experiences, and hobbies",
+  title: "Tom Wang — A little space for big ideas",
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  description:
+    "I'm Tom, a computer science student at the University of Waterloo. Explore my little workspace of robotics, thoughtful software, and things built with curiosity.",
+  openGraph: {
+    title: "Tom Wang — A little space for big ideas",
+    description:
+      "Robotics, useful AI, thoughtful software. Step inside my interactive workspace.",
+    type: "website",
+  },
 };
 
-export default async function SiteLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const siteSettings = await getSiteSettings();
+export const viewport: Viewport = { themeColor: "#f7f6f0" };
 
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <Navbar links={siteSettings} />
-          <div className="min-h-screen">
-            {children}
-            <Footer links={siteSettings} />
-          </div>
-          <SpeedInsights />
-          <Analytics />
-        </ThemeProvider>
+    <html lang="en">
+      <body className={`${geist.variable} ${geistMono.variable}`}>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Navbar />
+        {children}
+        <Footer />
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );

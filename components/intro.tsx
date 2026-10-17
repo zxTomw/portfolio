@@ -1,39 +1,61 @@
-import { InteractiveUW } from "./ui/interactive-uw";
-import { InteractiveHeading } from "./ui/interactive-heading";
-import { Separator } from "@/components/ui/separator";
-import { BlurFade } from "./ui/blur-fade";
-import type { SiteLinks } from "@/lib/cms";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
+import { Studio } from "@/components/studio/studio";
 
-type IntroProps = {
-  links: SiteLinks;
-};
-
-export function Intro({ links }: IntroProps) {
-  const { email, resumeUrl } = links;
+export function Intro() {
   return (
-    <div className="flex gap-14 items-center flex-wrap w-full py-12 px-12 sm:px-14 min-h-screen">
-      <div className="">
-        <div className="flex justify-between gap-10 items-center flex-wrap">
-          <InteractiveHeading />
-        </div>
-        <p className="fade-in transition-all">
-          a 3rd year computer science student at&nbsp;
-          <InteractiveUW />
-          <br />I am passionate about software engineering, machine learning,
-          and robotics.
-        </p>
-        <BlurFade delay={0.5} inView>
-          <div className="flex gap-3 items-center text- pt-2">
-            <a href={`mailto:${email}`} className="hover:underline">
-              Contact
+    <section className="hero page-width" aria-labelledby="intro-title">
+      <div className="hero-main">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="status-dot" /> A LITTLE INTRODUCTION
+          </p>
+          <h1 id="intro-title">
+            Curious mind.
+            <br />
+            <em>Builder at heart.</em>
+          </h1>
+          <p className="hero-description">
+            Hey, I’m <strong>Tom</strong> — a computer science student at{" "}
+            <a href="https://uwaterloo.ca/" target="_blank" rel="noreferrer">
+              Waterloo.
+              <svg viewBox="0 0 80 5" aria-hidden="true">
+                <path d="M1 3 Q40 0 79 3" />
+              </svg>
+            </a>{" "}
+            I build robots, useful software, and the occasional thing just to
+            see if I can.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#work">
+              Explore my work <ArrowDownRight size={18} />
             </a>
-            <Separator orientation="vertical" className="h-6" />
-            <a className="hover:underline" href={resumeUrl} target="_blank">
-              Resumé
+            <a
+              className="text-link resume-link"
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              My résumé <ArrowUpRight size={16} />
             </a>
           </div>
-        </BlurFade>
+          <div className="hero-footnote">
+            <span className="hand-drawn-arrow" aria-hidden="true">
+              ↳
+            </span>
+            <span>A few projects. A lot of curiosity.</span>
+          </div>
+        </div>
+        <Studio />
       </div>
-    </div>
+      <div className="hero-baseline">
+        <p>
+          <MapPin size={13} /> Waterloo, Ontario
+        </p>
+        <a href="#work">
+          A LOOK AROUND <ArrowDown size={13} />
+        </a>
+        <p className="hero-baseline-note">MADE OF MANY LITTLE INTERESTS</p>
+      </div>
+    </section>
   );
 }

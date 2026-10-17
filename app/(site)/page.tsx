@@ -1,17 +1,15 @@
 import { Intro } from "@/components/intro";
 import { Projects } from "@/components/projects";
-import { getProjects, getSiteSettings } from "@/lib/cms";
+import { Experiences } from "@/components/experiences";
+import { About } from "@/components/about";
 
-export default async function Home() {
-  const [projects, siteSettings] = await Promise.all([
-    getProjects(),
-    getSiteSettings(),
-  ]);
-
+export default function Home() {
   return (
-    <main className="container mx-auto px-1 flex flex-col min-h-fit">
-      <Intro links={siteSettings} />
-      <Projects projects={projects} />
+    <main id="main">
+      <Intro />
+      <Projects />
+      <Experiences />
+      <About />
     </main>
   );
 }

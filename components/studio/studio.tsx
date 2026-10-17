@@ -15,8 +15,17 @@ import { StudioIllustration } from "./studio-illustration";
 
 const objects = [
   {
-    id: "path-robot",
+    id: "ragbox",
     number: "01",
+    label: "Ragbox",
+    title: "A search engine in your browser.",
+    description:
+      "Local retrieval, persistent indexes, and cited AI answers. Built with Castorini.",
+    target: "ragbox",
+  },
+  {
+    id: "path-robot",
+    number: "02",
     label: "Robotics",
     title: "A robot with a sense of direction.",
     description: "LiDAR, obstacle maps, and the search for a better route.",
@@ -24,7 +33,7 @@ const objects = [
   },
   {
     id: "navigoose",
-    number: "02",
+    number: "03",
     label: "Vision",
     title: "A second set of eyes.",
     description:
@@ -33,7 +42,7 @@ const objects = [
   },
   {
     id: "personal-notes",
-    number: "03",
+    number: "04",
     label: "Notes",
     title: "Notes that connect the dots.",
     description:
@@ -42,7 +51,7 @@ const objects = [
   },
   {
     id: "cli-chess",
-    number: "04",
+    number: "05",
     label: "Chess",
     title: "Always thinking a few moves ahead.",
     description: "A C++ chess engine, minimax, and a familiar rabbit hole.",
@@ -50,7 +59,7 @@ const objects = [
   },
   {
     id: "waterloo",
-    number: "05",
+    number: "06",
     label: "ION",
     title: "A little piece of Waterloo.",
     description:

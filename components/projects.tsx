@@ -3,11 +3,53 @@ import {
   ArrowRight,
   ArrowUpRight,
   Braces,
+  Box,
   ChevronDown,
+  Cpu,
+  Database,
   Github,
   MoveUpRight,
+  Search,
 } from "lucide-react";
 import { projectList, socialLinks } from "@/portfolio";
+
+function RagboxPreview() {
+  return (
+    <div className="ragbox-preview" aria-hidden="true">
+      <div className="ragbox-window-bar">
+        <span>
+          <Box size={14} /> ragbox
+        </span>
+        <span>RAG, IN YOUR BROWSER</span>
+      </div>
+      <div className="ragbox-window-content">
+        <div className="ragbox-query">
+          <Search size={13} />
+          <span>What can my browser do?</span>
+          <span>↵</span>
+        </div>
+        <div className="ragbox-pipeline">
+          <div>
+            <Database size={18} />
+            <span>01 / RETRIEVE</span>
+            <strong>DuckDB-Wasm</strong>
+            <small>BM25 search · persistent indexes</small>
+          </div>
+          <ArrowRight size={17} />
+          <div>
+            <Cpu size={18} />
+            <span>02 / GENERATE</span>
+            <strong>Local LLM</strong>
+            <small>WebGPU · cited answers</small>
+          </div>
+        </div>
+        <p className="ragbox-device-note">
+          <span /> Your documents. Your device.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 function ChessPreview() {
   const pieces = [
@@ -111,7 +153,9 @@ export function Projects() {
               aria-label={`View ${project.title} on GitHub`}
             >
               <span className="visual-project-number">P—{project.number}</span>
-              {project.theme === "chess" ? (
+              {project.theme === "ragbox" ? (
+                <RagboxPreview />
+              ) : project.theme === "chess" ? (
                 <ChessPreview />
               ) : project.theme === "notes" ? (
                 <div className="notes-preview" aria-hidden="true">
@@ -158,7 +202,7 @@ export function Projects() {
               ) : (
                 <div className="project-image-wrap">
                   <Image
-                    src={project.image}
+                    src={project.image ?? "/none.svg"}
                     alt={
                       project.theme === "robot"
                         ? "The robot and its LiDAR cost map in a navigation simulation"
@@ -185,6 +229,9 @@ export function Projects() {
                 <span className="visual-label">
                   BUILT TO SEE A LITTLE FURTHER
                 </span>
+              )}
+              {project.theme === "ragbox" && (
+                <span className="visual-label">ILLUSTRATED PIPELINE</span>
               )}
               {(project.theme === "notes" || project.theme === "chess") && (
                 <span className="visual-label" style={{ color: "#657756" }}>
@@ -234,17 +281,11 @@ export function Projects() {
           <Braces size={19} />
         </span>
         <p>
-          <span>Also on the workbench</span> <strong>AllSet</strong> — an AI
-          recipe companion, built with React Native, LangChain, and NestJS.
+          <span>Also built</span> <strong>AllSet</strong> — a cross-platform AI
+          recipe companion with React Native and Expo, a NestJS semantic-search
+          API, and LangChain tool calling with support for multiple language
+          models.
         </p>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Read about AllSet in my résumé"
-        >
-          <ArrowRight size={20} />
-        </a>
       </div>
     </section>
   );

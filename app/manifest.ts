@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Tom Wang — A little space for big ideas",
     short_name: "Tom",
     description:
-      "Robotics, thoughtful software, and an interactive little workspace.",
+      "Browser-native AI, reliable systems, and an interactive little workspace.",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f6f0",

@@ -1,6 +1,6 @@
 # Tom Wang’s portfolio
 
-A personal workspace for robotics, useful software, and curiosity. Built with Next.js, React, TypeScript, and Three.js.
+A personal workspace for browser-native AI, reliable systems, thoughtful interfaces, and curiosity. Built with Next.js, React, TypeScript, and Three.js.
 
 ## Develop
 
@@ -28,9 +28,10 @@ The animation is capped at 30 fps, pauses offscreen and in hidden tabs, and star
 
 ## Content and styling
 
-- `portfolio.ts`: project descriptions, experience, and social links, based on the original portfolio and résumé.
+- `portfolio.ts`: project descriptions, experience, and social links, updated from current professional experience and project repositories.
 - `app/portfolio.css`: responsive layout and the paper, forest green, and terracotta palette.
 - `components/about.tsx`: personal introduction and education.
-- `public/resume.pdf`: the existing résumé, kept intact.
 
-Geist and Geist Mono load from local font files. Project images use Next.js image optimization. PersonalNotes and chess visuals are labeled illustrations; the robotics and NaviGoose images show the actual projects.
+Résumé files are not published or linked. The featured Ragbox project connects to the room’s main monitor; its project card links to the Castorini GitHub repository.
+
+Geist and Geist Mono load from local font files. Project images use Next.js image optimization. Ragbox, PersonalNotes, and chess visuals are labeled illustrations; the robotics and NaviGoose images show the actual projects.

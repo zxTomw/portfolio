@@ -1,10 +1,4 @@
-import {
-  ArrowUpRight,
-  BookOpen,
-  Code2,
-  Cpu,
-  GraduationCap,
-} from "lucide-react";
+import { ArrowUpRight, Search, Code2, Cpu, GraduationCap } from "lucide-react";
 
 export function About() {
   return (
@@ -27,16 +21,18 @@ export function About() {
             <em>Always tinkering.</em>
           </h2>
           <p>
-            I’m Tom Wang, a computer science student at the University of
-            Waterloo. I’m interested in that place where software meets the real
-            world — a robot finding its way, a camera making sense of its
-            surroundings, an interface making something complicated feel simple.
+            I’m Tom Wang, a computer science co-op student at the University of
+            Waterloo. These days, I’m building merchant-facing software at Faire
+            and researching browser-native retrieval with the Castorini Research
+            Group. I’m interested in making powerful systems feel
+            straightforward to use.
           </p>
           <p>
-            I like building across the stack, understanding how the pieces fit,
-            and getting my hands on the parts I don’t know yet. Most of my
-            favourite projects start with a pretty simple question:{" "}
-            <em>“What if I tried this?”</em>
+            My work has taken me from industrial sensor streams and healthcare
+            platforms to robotics, mobile apps, and local AI. I like
+            understanding how the pieces fit, then making them simpler to work
+            with. Most of my favourite projects still start with a pretty simple
+            question: <em>“What if I tried this?”</em>
           </p>
           <a
             className="text-link"
@@ -56,18 +52,18 @@ export function About() {
             A few recurring themes<span aria-hidden="true">↙</span>
           </div>
           <div className="interest-item">
-            <Cpu size={19} />
+            <Search size={19} />
             <div>
-              <h3>Software that moves</h3>
-              <p>Robotics, perception, and autonomous systems.</p>
+              <h3>Search that stays local</h3>
+              <p>Browser-native retrieval, RAG, and on-device AI.</p>
             </div>
             <span>01</span>
           </div>
           <div className="interest-item">
-            <BookOpen size={19} />
+            <Cpu size={19} />
             <div>
-              <h3>Tools that make things click</h3>
-              <p>Useful AI and better ways to learn.</p>
+              <h3>Systems you can rely on</h3>
+              <p>Resilient services, message brokers, and data pipelines.</p>
             </div>
             <span>02</span>
           </div>
@@ -83,8 +79,8 @@ export function About() {
             <GraduationCap size={22} />
             <div>
               <strong>University of Waterloo</strong>
-              <span>Honours Computer Science</span>
-              <span>2022 — 2027 (expected)</span>
+              <span>Bachelor of Computer Science, Co-op</span>
+              <span>Expected April 2027</span>
             </div>
           </div>
           <p className="train-footnote">

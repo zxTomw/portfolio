@@ -352,64 +352,63 @@ export function createStudio(
     box(0.26, 0.035, 0.04, 2.6, y + 0.12, -1.877, "#8c9376");
   });
 
-  const monitor = target(new THREE.Group(), "path-robot");
+  const monitor = target(new THREE.Group(), "ragbox");
   room.add(monitor);
   box(2.15, 1.37, 0.12, -0.3, 2.91, -3.16, "#31483b", monitor, 0.055);
   const monitorImage = texture(640, 400, (ctx) => {
     ctx.fillStyle = "#172e29";
     ctx.fillRect(0, 0, 640, 400);
-    ctx.fillStyle = "#9dbb93";
-    ctx.font = "13px monospace";
-    ctx.fillText("ROS2 / NAVIGATION", 23, 29);
-    ctx.fillStyle = "#d0d7b5";
-    ctx.fillRect(553, 20, 6, 6);
-    ctx.font = "9px monospace";
-    ctx.fillText("ONLINE", 569, 27);
-    ctx.strokeStyle = "#2c4840";
-    ctx.lineWidth = 1;
-    for (let x = 24; x < 640; x += 29) {
-      ctx.beginPath();
-      ctx.moveTo(x, 51);
-      ctx.lineTo(x, 359);
-      ctx.stroke();
-    }
-    for (let y = 55; y < 365; y += 29) {
-      ctx.beginPath();
-      ctx.moveTo(24, y);
-      ctx.lineTo(616, y);
-      ctx.stroke();
-    }
-    ctx.fillStyle = "#4c6755";
-    [
-      [144, 118, 105, 47],
-      [389, 216, 121, 52],
-      [435, 89, 74, 65],
-    ].forEach(([x, y, w, h]) => ctx.fillRect(x, y, w, h));
-    ctx.strokeStyle = "#b8c788";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(122, 294);
-    ctx.lineTo(299, 294);
-    ctx.lineTo(325, 194);
-    ctx.lineTo(378, 159);
-    ctx.lineTo(551, 159);
-    ctx.stroke();
-    ctx.setLineDash([4, 6]);
-    ctx.strokeStyle = "#799a7a";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(122, 294, 80, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = "#e2d3ad";
-    ctx.fillRect(108, 282, 28, 24);
-    ctx.fillStyle = "#b96e45";
-    ctx.beginPath();
-    ctx.arc(551, 159, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#748b75";
+    ctx.fillStyle = "#d7dfb9";
+    ctx.font = "bold 22px monospace";
+    ctx.fillText("ragbox", 24, 34);
+    ctx.fillStyle = "#a7bd94";
     ctx.font = "10px monospace";
-    ctx.fillText("COST MAP → A* → A WAY FORWARD", 23, 382);
+    ctx.fillText("ON YOUR DEVICE", 493, 31);
+    ctx.fillStyle = "#29463a";
+    ctx.fillRect(24, 57, 592, 45);
+    ctx.fillStyle = "#c5d1af";
+    ctx.font = "14px sans-serif";
+    ctx.fillText("Search documents. Ask questions.", 41, 85);
+    [
+      [24, "01 / RETRIEVE", "DuckDB-Wasm", "BM25 search · OPFS"],
+      [346, "02 / GENERATE", "Local LLM", "WebGPU · cited answers"],
+    ].forEach(([x, label, title, subtitle]) => {
+      const left = Number(x);
+      ctx.fillStyle = "#314f3e";
+      ctx.fillRect(left, 129, 270, 99);
+      ctx.fillStyle = "#aebf91";
+      ctx.font = "10px monospace";
+      ctx.fillText(String(label), left + 17, 151);
+      ctx.fillStyle = "#e4e5c7";
+      ctx.font = "21px sans-serif";
+      ctx.fillText(String(title), left + 17, 182);
+      ctx.fillStyle = "#b8c5a3";
+      ctx.font = "11px sans-serif";
+      ctx.fillText(String(subtitle), left + 17, 209);
+    });
+    ctx.strokeStyle = "#aebf91";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(307, 178);
+    ctx.lineTo(333, 178);
+    ctx.moveTo(326, 172);
+    ctx.lineTo(333, 178);
+    ctx.lineTo(326, 184);
+    ctx.stroke();
+    ctx.fillStyle = "#29463a";
+    ctx.fillRect(24, 254, 592, 96);
+    ctx.fillStyle = "#c8d3aa";
+    ctx.font = "10px monospace";
+    ctx.fillText("ANSWER / GROUNDED IN EVIDENCE", 41, 277);
+    ctx.fillStyle = "#809875";
+    [
+      [41, 296, 498, 5],
+      [41, 311, 443, 5],
+      [41, 326, 362, 5],
+    ].forEach(([x, y, w, h]) => ctx.fillRect(x, y, w, h));
+    ctx.fillStyle = "#a3b58d";
+    ctx.font = "10px monospace";
+    ctx.fillText("RETRIEVE → GENERATE → CITE", 24, 382);
   });
   screen(monitorImage, 1.98, 1.2, -0.3, 2.93, -3.092, monitor);
   cylinder(0.07, 0.09, 0.3, -0.3, 2.12, -3.16, "#425947", monitor);
@@ -949,11 +948,12 @@ export function createStudio(
     target(sprite, id);
     markers.push({ id, sprite, normal, active });
   }
-  marker("path-robot", "01", new THREE.Vector3(1.9, 1.37, 2.3));
-  marker("navigoose", "02", new THREE.Vector3(-2.1, 2.95, -2.5));
-  marker("personal-notes", "03", new THREE.Vector3(1.55, 3.08, -2.48));
-  marker("cli-chess", "04", new THREE.Vector3(-2.65, 1.8, 2.34));
-  marker("waterloo", "05", new THREE.Vector3(0.6, 5.08, -3.54));
+  marker("ragbox", "01", new THREE.Vector3(-0.3, 3.91, -3.03));
+  marker("path-robot", "02", new THREE.Vector3(1.9, 1.37, 2.3));
+  marker("navigoose", "03", new THREE.Vector3(-2.1, 2.95, -2.5));
+  marker("personal-notes", "04", new THREE.Vector3(1.55, 3.08, -2.48));
+  marker("cli-chess", "05", new THREE.Vector3(-2.65, 1.8, 2.34));
+  marker("waterloo", "06", new THREE.Vector3(0.6, 5.08, -3.54));
 
   function render() {
     if (!disposed && !contextLost) renderer.render(scene, camera);

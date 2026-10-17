@@ -1,4 +1,4 @@
-import { ArrowUpRight, CornerDownRight } from "lucide-react";
+import { CornerDownRight } from "lucide-react";
 import { experiences } from "@/portfolio";
 
 export function Experiences() {
@@ -13,14 +13,6 @@ export function Experiences() {
           <p className="eyebrow">
             <span className="section-number">02</span> ALONG THE WAY
           </p>
-          <a
-            className="text-link"
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            The full résumé <ArrowUpRight size={16} />
-          </a>
         </div>
         <div className="experience-layout">
           <div className="experience-intro">

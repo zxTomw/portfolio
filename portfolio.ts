@@ -4,13 +4,41 @@ export const socialLinks = {
   github: "https://github.com/zxTomw",
 };
 
-export const projectList = [
+interface PortfolioProject {
+  id: string;
+  image?: string;
+  title: string;
+  category: string;
+  number: string;
+  github: string;
+  description: string;
+  techStack: string[];
+  detail: string;
+  theme: "ragbox" | "robot" | "goose" | "notes" | "chess";
+  caption: string;
+}
+
+export const projectList: PortfolioProject[] = [
+  {
+    id: "ragbox",
+    title: "Ragbox",
+    category: "Browser-native search · Castorini",
+    number: "01",
+    github: "https://github.com/castorini/ragbox",
+    description:
+      "RAG in a box — right in your browser. Search document collections with DuckDB-Wasm, then generate cited answers with a language model running on your device.",
+    techStack: ["TypeScript", "DuckDB-Wasm", "WebGPU", "Transformers.js"],
+    detail:
+      "Built with the Castorini Research Group at Waterloo. I developed browser-native full-text retrieval and BM25 ranking, OPFS-backed persistence, Parquet ingestion, and LLM integration. Ragbox supports NFCorpus and MS MARCO search, with optional WebGPU-powered answer generation through Transformers.js. Retrieval and inference run locally; initial setup downloads the required runtime, indexes, and model.",
+    theme: "ragbox",
+    caption: "Local retrieval. Local answers.",
+  },
   {
     id: "path-robot",
     image: "/projects/path-robot.png",
     title: "Pathfinding Robot",
     category: "Robotics & autonomy",
-    number: "01",
+    number: "02",
     github: "https://github.com/kenoi1/wato-asd",
     description:
       "Giving a robot a sense of direction. A LiDAR-powered navigation system that turns its surroundings into a collision-free path.",
@@ -25,7 +53,7 @@ export const projectList = [
     image: "/projects/navgoose.jpg",
     title: "NaviGoose",
     category: "Computer vision · GeeseHacks 2025",
-    number: "02",
+    number: "03",
     github: "https://github.com/kenoi1/geesehack",
     description:
       "A second set of eyes. A wearable Raspberry Pi prototype that spots obstacles and gives spoken guidance to people with visual impairments.",
@@ -40,7 +68,7 @@ export const projectList = [
     image: "/projects/personal-notes.png",
     title: "PersonalNotes",
     category: "AI & learning · Hack the North 2024",
-    number: "03",
+    number: "04",
     github: "https://github.com/zxTomw/HTN2024",
     description:
       "Less searching, more understanding. A place to turn scattered notes and documents into summaries, flashcards, and questions.",
@@ -55,7 +83,7 @@ export const projectList = [
     image: "/projects/chess.png",
     title: "CLI Chess",
     category: "Systems & algorithms",
-    number: "04",
+    number: "05",
     github: "https://github.com/RC074/CS246-Chess",
     description:
       "A familiar game, built from the ground up. A C++ chess engine with multiplayer and an AI that thinks a few moves ahead.",
@@ -69,27 +97,43 @@ export const projectList = [
 
 export const experiences = [
   {
-    company: "Studica",
-    role: "Robotics & Fullstack Software Engineer",
+    company: "Faire Wholesale",
+    role: "Software Engineer Intern",
+    date: "Sep 2026 — Present",
+    description:
+      "Shipping React and TypeScript features for merchant-facing pricing workflows. Working across application logic and APIs with engineering, product, and design, and building an internal analytics tool with typed integrations, asynchronous processing, and clear loading and error states.",
+    tags: ["React", "TypeScript", "API integration"],
+  },
+  {
+    company: "Castorini Research Group · UWaterloo",
+    role: "Research Assistant",
+    date: "Jun 2026 — Present",
+    description:
+      "Building browser-native retrieval with DuckDB-Wasm: full-text search, BM25 ranking, and persistent storage through OPFS. Extending the system with Parquet ingestion, local caching, and language-model workflows for search applications.",
+    tags: ["DuckDB-Wasm", "WebAssembly", "OPFS", "RAG"],
+  },
+  {
+    company: "ATS Corporation",
+    role: "Software Engineer Intern",
+    date: "Jan — Apr 2026",
+    description:
+      "Built ASP.NET and RabbitMQ services processing over 20,000 industrial sensor metrics per second. Added buffering, retries, recovery, and Grafana monitoring, then containerized and deployed the services on Siemens edge devices.",
+    tags: ["C#", "ASP.NET", "RabbitMQ", "Docker"],
+  },
+  {
+    company: "Studica Robotics",
+    role: "Software Engineer Intern",
     date: "May — Aug 2025",
     description:
-      "Bringing mobile robots and their interfaces closer together. Worked on ROS2 navigation and SLAM, built sensor visualizations with React and PixiJS, and developed tools for robot simulation and deployment.",
-    tags: ["ROS2", "React", "PixiJS", "Docker"],
+      "Made robot telemetry interfaces more responsive, reducing unnecessary re-renders by 50%. Fixed frontend defects, introduced Vitest, and restructured an Express backend in TypeScript with an MVC architecture and a CI/CD pipeline.",
+    tags: ["React", "TypeScript", "Express", "Vitest"],
   },
   {
-    company: "WATonomous",
-    role: "Autonomous Software Developer",
-    date: "Jan — Apr 2025",
-    description:
-      "Helping robots understand where they are and where to go. Built obstacle-aware pathfinding, integrated monocular depth estimation, and explored camera and sensor anomaly detection.",
-    tags: ["C++", "ROS", "Perception"],
-  },
-  {
-    company: "Mespere Lifesciences × UWaterloo",
-    role: "Remote Healthcare IoT Software Engineer",
+    company: "University of Waterloo · Faculty of Science",
+    role: "Software Engineer Intern",
     date: "Jan — Aug 2024",
     description:
-      "Making health data easier to see as it happens. Built real-time vital-sign visualizations with React and WebGL, alongside a serverless backend with Azure Functions and Cosmos DB.",
-    tags: ["TypeScript", "WebGL", "Azure"],
+      "Built and maintained a Next.js application for remote healthcare, with server-side rendering, Auth0 authentication, and cloud integrations. Maintained Azure serverless services supporting authentication and video streaming.",
+    tags: ["Next.js", "Auth0", "Azure"],
   },
 ];

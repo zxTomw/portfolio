@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   title: "Tom Wang — A little space for big ideas",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   description:
-    "I'm Tom, a computer science student at the University of Waterloo. Explore my little workspace of robotics, thoughtful software, and things built with curiosity.",
+    "I'm Tom, a computer science co-op student at Waterloo, software engineering intern at Faire, and research assistant with Castorini. Explore my work in browser-native AI, reliable systems, and thoughtful interfaces.",
   openGraph: {
     title: "Tom Wang — A little space for big ideas",
     description:
-      "Robotics, useful AI, thoughtful software. Step inside my interactive workspace.",
+      "Browser-native AI, reliable systems, and thoughtful interfaces. Step inside my interactive workspace.",
     type: "website",
   },
 };

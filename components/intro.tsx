@@ -6,23 +6,20 @@ export function Intro({ projectIds }: { projectIds: string[] }) {
     <section className="hero page-width" aria-labelledby="intro-title">
       <div className="hero-main">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> A LITTLE INTRODUCTION
-          </p>
-          <h1 id="intro-title">
-            Curious mind.
-            <br />
-            <em>Builder at heart.</em>
-          </h1>
+          <h1 id="intro-title">Hey, I’m Tom</h1>
           <p className="hero-description">
-            Hey, I’m <strong>Tom</strong> — a computer science co-op student at{" "}
+            I’m a computer science co-op student at{" "}
             <a href="https://uwaterloo.ca/" target="_blank" rel="noreferrer">
-              Waterloo.
-              <svg viewBox="0 0 80 5" aria-hidden="true">
-                <path d="M1 3 Q40 0 79 3" />
+              University of Waterloo
+              <svg
+                viewBox="0 0 80 5"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M1 3 Q40 0 79 3" vectorEffect="non-scaling-stroke" />
               </svg>
-            </a>{" "}
-            I build thoughtful interfaces, reliable systems, and AI tools that
+            </a>
+            . I build thoughtful interfaces, reliable systems, and AI tools that
             make information easier to use.
           </p>
           <div className="hero-actions">

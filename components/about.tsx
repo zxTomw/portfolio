@@ -1,6 +1,6 @@
 import { ArrowUpRight, Search, Code2, Cpu, GraduationCap } from "lucide-react";
 
-export function About() {
+export function About({ github }: { github: string }) {
   return (
     <section
       className="about-section section-spacing page-width"
@@ -36,7 +36,7 @@ export function About() {
           </p>
           <a
             className="text-link"
-            href="https://github.com/zxTomw"
+            href={github}
             target="_blank"
             rel="noreferrer"
           >

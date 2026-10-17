@@ -11,6 +11,7 @@ export interface StudioController {
 }
 
 interface StudioOptions {
+  objectIds: string[];
   playing: boolean;
   onSelect: (id: string) => void;
   onContextLost: () => void;
@@ -917,6 +918,7 @@ export function createStudio(
 
   // Billboard numbers correspond to the keyboard-accessible object buttons.
   function marker(id: string, number: string, position: THREE.Vector3) {
+    if (!options.objectIds.includes(id)) return;
     const drawPin = (active: boolean) =>
       texture(96, 96, (ctx) => {
         ctx.fillStyle = active ? "#b9653d" : "#3a563e";
@@ -1018,7 +1020,8 @@ export function createStudio(
       intersections[0];
     let object: THREE.Object3D | null = intersection?.object ?? null;
     while (object && !object.userData.objectId) object = object.parent;
-    return object?.userData.objectId as string | undefined;
+    const id = object?.userData.objectId as string | undefined;
+    return id && options.objectIds.includes(id) ? id : undefined;
   }
   function pointerDown(event: PointerEvent) {
     startPoint.set(event.clientX, event.clientY);

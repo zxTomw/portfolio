@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import { Studio } from "@/components/studio/studio";
 
-export function Intro() {
+export function Intro({ projectIds }: { projectIds: string[] }) {
   return (
     <section className="hero page-width" aria-labelledby="intro-title">
       <div className="hero-main">
@@ -40,7 +40,7 @@ export function Intro() {
             <span>At Faire. Researching with Castorini.</span>
           </div>
         </div>
-        <Studio />
+        <Studio projectIds={projectIds} />
       </div>
       <div className="hero-baseline">
         <p>

@@ -23,8 +23,12 @@ export default buildConfig({
   collections: [Users, Media, Projects],
   globals: [SiteSettings],
   db: postgresAdapter({
+    push:
+      process.env.PAYLOAD_DB_PUSH === "true" &&
+      process.env.NODE_ENV !== "production",
     pool: {
-      connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || "",
+      connectionString:
+        process.env.DATABASE_URL || process.env.POSTGRES_URL || "",
     },
   }),
   editor: lexicalEditor(),
@@ -35,6 +39,13 @@ export default buildConfig({
   sharp,
   plugins: [
     s3Storage({
+      // Local development can use disk uploads while production keeps R2.
+      enabled: Boolean(
+        process.env.R2_BUCKET &&
+        process.env.R2_ENDPOINT &&
+        process.env.R2_ACCESS_KEY_ID &&
+        process.env.R2_SECRET_ACCESS_KEY,
+      ),
       collections: {
         media: true,
       },

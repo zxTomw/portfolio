@@ -1,8 +1,8 @@
 import { ArrowUp, ArrowUpRight, Asterisk } from "lucide-react";
-import { socialLinks } from "@/portfolio";
+import type { SiteLinks } from "@/lib/cms";
 import { CopyEmail } from "@/components/contact";
 
-export function Footer() {
+export function Footer({ links }: { links: SiteLinks }) {
   return (
     <footer className="site-footer" id="contact">
       <div className="page-width">
@@ -25,10 +25,10 @@ export function Footer() {
               I’d be happy to hear from you.
             </p>
             <div className="email-row">
-              <a href={`mailto:${socialLinks.email}`}>
-                {socialLinks.email} <ArrowUpRight size={19} />
+              <a href={`mailto:${links.email}`}>
+                {links.email} <ArrowUpRight size={19} />
               </a>
-              <CopyEmail />
+              <CopyEmail email={links.email} />
             </div>
           </div>
         </div>
@@ -38,10 +38,10 @@ export function Footer() {
           </a>
           <p>Built with curiosity & a little Three.js.</p>
           <div className="footer-links">
-            <a href={socialLinks.github} target="_blank" rel="noreferrer">
+            <a href={links.github} target="_blank" rel="noreferrer">
               GitHub <ArrowUpRight size={12} />
             </a>
-            <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">
+            <a href={links.linkedin} target="_blank" rel="noreferrer">
               LinkedIn <ArrowUpRight size={12} />
             </a>
             <a className="back-to-top" href="#main" aria-label="Back to top">

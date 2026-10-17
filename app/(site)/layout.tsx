@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
+import { getSiteSettings } from "@/lib/cms";
 import "../globals.css";
 import "../portfolio.css";
 
@@ -32,12 +33,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = { themeColor: "#f7f6f0" };
+export const dynamic = "force-dynamic";
 
-export default function RootLayout({
+export default async function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const links = await getSiteSettings();
+
   return (
     <html lang="en">
       <body className={`${geist.variable} ${geistMono.variable}`}>
@@ -46,7 +50,7 @@ export default function RootLayout({
         </a>
         <Navbar />
         {children}
-        <Footer />
+        <Footer links={links} />
         <SpeedInsights />
         <Analytics />
       </body>

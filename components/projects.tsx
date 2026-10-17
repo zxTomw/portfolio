@@ -8,10 +8,11 @@ import {
   Cpu,
   Database,
   Github,
+  Gitlab,
   MoveUpRight,
   Search,
 } from "lucide-react";
-import { projectList, socialLinks } from "@/portfolio";
+import type { ProjectCard, SiteLinks } from "@/lib/cms";
 
 function RagboxPreview() {
   return (
@@ -108,7 +109,13 @@ function ChessPreview() {
   );
 }
 
-export function Projects() {
+export function Projects({
+  projects,
+  links,
+}: {
+  projects: ProjectCard[];
+  links: SiteLinks;
+}) {
   return (
     <section
       className="work-section section-spacing page-width"
@@ -131,7 +138,7 @@ export function Projects() {
         </h2>
         <a
           className="text-link"
-          href={socialLinks.github}
+          href={links.github}
           target="_blank"
           rel="noreferrer"
         >
@@ -139,142 +146,187 @@ export function Projects() {
         </a>
       </div>
       <div className="project-grid">
-        {projectList.map((project) => (
-          <article
-            className={`project project-${project.theme}`}
-            id={project.id}
-            key={project.id}
-          >
-            <a
-              className="project-visual"
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`View ${project.title} on GitHub`}
+        {projects.map((project) => {
+          const sourceUrl = project.github || project.gitlab;
+          const sourceHost = project.github ? "GitHub" : "GitLab";
+          const Visual = sourceUrl ? "a" : "div";
+
+          return (
+            <article
+              className={`project project-${project.theme}`}
+              id={project.id}
+              key={project.id}
             >
-              <span className="visual-project-number">P—{project.number}</span>
-              {project.theme === "ragbox" ? (
-                <RagboxPreview />
-              ) : project.theme === "chess" ? (
-                <ChessPreview />
-              ) : project.theme === "notes" ? (
-                <div className="notes-preview" aria-hidden="true">
-                  <div className="notes-window-bar">
-                    <span className="notes-mark">
-                      <Braces size={15} />
-                    </span>{" "}
-                    personalnotes
-                    <span className="notes-window-label">
-                      YOUR SECOND BRAIN
-                    </span>
-                  </div>
-                  <div className="notes-window-content">
-                    <span className="notes-hello">
-                      A little less scattered.
-                    </span>
-                    <p>
-                      Make room for
-                      <br />
-                      <em>understanding.</em>
-                    </p>
-                    <div className="notes-mini-cards">
-                      <div>
-                        <span>↗</span> Your notes.
-                        <br />
-                        Connected.
-                      </div>
-                      <div>
-                        <span>✧</span> A fresh
-                        <br />
-                        perspective.
-                      </div>
-                      <div>
-                        <span>≋</span> The bigger
-                        <br />
-                        picture.
-                      </div>
-                    </div>
-                    <span className="notes-input">
-                      Ask your notes anything <ArrowUpRight size={13} />
-                    </span>
-                  </div>
-                </div>
-              ) : (
-                <div className="project-image-wrap">
-                  <Image
-                    src={project.image ?? "/none.svg"}
-                    alt={
-                      project.theme === "robot"
-                        ? "The robot and its LiDAR cost map in a navigation simulation"
-                        : "The NaviGoose Raspberry Pi and camera hardware prototype"
+              <Visual
+                className="project-visual"
+                {...(sourceUrl
+                  ? {
+                      href: sourceUrl,
+                      target: "_blank",
+                      rel: "noreferrer",
+                      "aria-label": `View ${project.title} on ${sourceHost}`,
                     }
-                    fill
-                    sizes="(max-width: 700px) 100vw, 50vw"
-                    className="project-image"
-                  />
+                  : {})}
+              >
+                <span className="visual-project-number">
+                  P—{project.number}
+                </span>
+                {project.image ? (
+                  <div className="project-image-wrap">
+                    <Image
+                      src={project.image}
+                      alt={
+                        project.imageAlt || `${project.title} project preview`
+                      }
+                      fill
+                      sizes="(max-width: 700px) 100vw, 50vw"
+                      className="project-image"
+                      unoptimized={
+                        project.image.startsWith("/api/") ||
+                        /^https?:\/\//.test(project.image)
+                      }
+                    />
+                  </div>
+                ) : project.theme === "ragbox" ? (
+                  <RagboxPreview />
+                ) : project.theme === "chess" ? (
+                  <ChessPreview />
+                ) : project.theme === "notes" ? (
+                  <div className="notes-preview" aria-hidden="true">
+                    <div className="notes-window-bar">
+                      <span className="notes-mark">
+                        <Braces size={15} />
+                      </span>{" "}
+                      personalnotes
+                      <span className="notes-window-label">
+                        YOUR SECOND BRAIN
+                      </span>
+                    </div>
+                    <div className="notes-window-content">
+                      <span className="notes-hello">
+                        A little less scattered.
+                      </span>
+                      <p>
+                        Make room for
+                        <br />
+                        <em>understanding.</em>
+                      </p>
+                      <div className="notes-mini-cards">
+                        <div>
+                          <span>↗</span> Your notes.
+                          <br />
+                          Connected.
+                        </div>
+                        <div>
+                          <span>✧</span> A fresh
+                          <br />
+                          perspective.
+                        </div>
+                        <div>
+                          <span>≋</span> The bigger
+                          <br />
+                          picture.
+                        </div>
+                      </div>
+                      <span className="notes-input">
+                        Ask your notes anything <ArrowUpRight size={13} />
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="generic-project-preview" aria-hidden="true">
+                    <Braces size={44} strokeWidth={1} />
+                    <span>{project.title}</span>
+                  </div>
+                )}
+                <div className="visual-caption">
+                  <span>{project.caption}</span>
+                  {sourceUrl && (
+                    <span className="visual-arrow">
+                      <MoveUpRight size={18} />
+                    </span>
+                  )}
                 </div>
-              )}
-              <div className="visual-caption">
-                <span>{project.caption}</span>
-                <span className="visual-arrow">
-                  <MoveUpRight size={18} />
-                </span>
+                {project.theme === "robot" && (
+                  <span className="visual-label">
+                    <span /> AUTONOMOUS NAVIGATION
+                  </span>
+                )}
+                {project.theme === "goose" && (
+                  <span className="visual-label">
+                    BUILT TO SEE A LITTLE FURTHER
+                  </span>
+                )}
+                {!project.image && project.theme === "ragbox" && (
+                  <span className="visual-label">ILLUSTRATED PIPELINE</span>
+                )}
+                {!project.image &&
+                  (project.theme === "notes" || project.theme === "chess") && (
+                    <span className="visual-label" style={{ color: "#657756" }}>
+                      ILLUSTRATED PREVIEW
+                    </span>
+                  )}
+              </Visual>
+              <div className="project-information">
+                <p className="project-category">{project.category}</p>
+                <div className="project-title-row">
+                  <h3>
+                    {sourceUrl ? (
+                      <a href={sourceUrl} target="_blank" rel="noreferrer">
+                        {project.title}
+                      </a>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
+                  <div className="project-source-links">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-github"
+                        aria-label={`${project.title} on GitHub`}
+                      >
+                        <Github size={19} />
+                      </a>
+                    )}
+                    {project.gitlab && (
+                      <a
+                        href={project.gitlab}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-github"
+                        aria-label={`${project.title} on GitLab`}
+                      >
+                        <Gitlab size={19} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p className="project-description">{project.description}</p>
+                <div className="project-tags">
+                  {project.techStack.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+                {project.detail && (
+                  <details className="project-detail">
+                    <summary>
+                      A little more about the build <ChevronDown size={14} />
+                    </summary>
+                    <p>{project.detail}</p>
+                    {sourceUrl && (
+                      <a href={sourceUrl} target="_blank" rel="noreferrer">
+                        Explore the code <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </details>
+                )}
               </div>
-              {project.theme === "robot" && (
-                <span className="visual-label">
-                  <span /> AUTONOMOUS NAVIGATION
-                </span>
-              )}
-              {project.theme === "goose" && (
-                <span className="visual-label">
-                  BUILT TO SEE A LITTLE FURTHER
-                </span>
-              )}
-              {project.theme === "ragbox" && (
-                <span className="visual-label">ILLUSTRATED PIPELINE</span>
-              )}
-              {(project.theme === "notes" || project.theme === "chess") && (
-                <span className="visual-label" style={{ color: "#657756" }}>
-                  ILLUSTRATED PREVIEW
-                </span>
-              )}
-            </a>
-            <div className="project-information">
-              <p className="project-category">{project.category}</p>
-              <div className="project-title-row">
-                <h3>
-                  <a href={project.github} target="_blank" rel="noreferrer">
-                    {project.title}
-                  </a>
-                </h3>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-github"
-                  aria-label={`${project.title} source code`}
-                >
-                  <Github size={19} />
-                </a>
-              </div>
-              <p className="project-description">{project.description}</p>
-              <div className="project-tags">
-                {project.techStack.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-              <details className="project-detail">
-                <summary>
-                  A little more about the build <ChevronDown size={14} />
-                </summary>
-                <p>{project.detail}</p>
-                <a href={project.github} target="_blank" rel="noreferrer">
-                  Explore the code <ArrowUpRight size={14} />
-                </a>
-              </details>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
       <div className="workbench-note">
         <span className="workbench-icon">

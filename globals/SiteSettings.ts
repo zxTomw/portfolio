@@ -29,11 +29,5 @@ export const SiteSettings: GlobalConfig = {
       type: "text",
       required: true,
     },
-    {
-      name: "resumeUrl",
-      type: "text",
-      required: true,
-      defaultValue: "/resume.pdf",
-    },
   ],
 };

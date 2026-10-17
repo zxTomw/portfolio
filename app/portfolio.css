@@ -717,6 +717,27 @@ h2 em {
 .project-chess .project-visual {
   background: #d8dfcf;
 }
+.project-general .project-visual {
+  background: #e3e6d9;
+}
+.project-general .visual-project-number {
+  color: var(--forest);
+}
+.generic-project-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--forest);
+  font-size: 22px;
+}
+.project-source-links {
+  display: flex;
+  gap: 12px;
+}
 .visual-project-number {
   position: absolute;
   left: 22px;
@@ -763,7 +784,11 @@ h2 em {
 }
 .project-image-wrap {
   position: absolute;
+  inset: 45px 25px 65px;
   transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.project-image {
+  object-fit: contain;
 }
 .project-robot .project-image-wrap {
   inset: 47px 43px 67px;
@@ -825,11 +850,13 @@ h2 em {
   background: #f7f6f029;
 }
 .project-notes .visual-caption,
-.project-chess .visual-caption {
+.project-chess .visual-caption,
+.project-general .visual-caption {
   color: #506247;
 }
 .project-notes .visual-arrow,
-.project-chess .visual-arrow {
+.project-chess .visual-arrow,
+.project-general .visual-arrow {
   border-color: #8e9b8155;
 }
 .project-information {

@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Sun,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { StudioController } from "./create-studio";
 import { StudioIllustration } from "./studio-illustration";
 
@@ -68,7 +68,14 @@ const objects = [
   },
 ];
 
-export function Studio() {
+export function Studio({ projectIds }: { projectIds: string[] }) {
+  const activeObjects = useMemo(
+    () =>
+      objects.filter(
+        (item) => item.id === "waterloo" || projectIds.includes(item.id),
+      ),
+    [projectIds],
+  );
   const host = useRef<HTMLDivElement>(null);
   const controller = useRef<StudioController | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "illustration">(
@@ -111,6 +118,7 @@ export function Studio() {
         const { createStudio } = await import("./create-studio");
         if (cancelled || !element) return;
         const studio = createStudio(element, {
+          objectIds: activeObjects.map((item) => item.id),
           onSelect: selectObject,
           onContextLost: () => {
             if (!cancelled) setStatus("illustration");
@@ -145,7 +153,7 @@ export function Studio() {
       controller.current?.dispose();
       controller.current = null;
     };
-  }, [selectObject]);
+  }, [selectObject, activeObjects]);
 
   function toggleNight() {
     const next = !night;
@@ -161,7 +169,7 @@ export function Studio() {
     controller.current?.setPlaying(next);
   }
 
-  const object = objects.find((item) => item.id === selected);
+  const object = activeObjects.find((item) => item.id === selected);
 
   return (
     <div
@@ -236,7 +244,7 @@ export function Studio() {
         role="group"
         aria-label="Explore the objects in my room"
       >
-        {objects.map((item) => (
+        {activeObjects.map((item) => (
           <button
             key={item.id}
             type="button"

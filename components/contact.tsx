@@ -2,9 +2,8 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { socialLinks } from "@/portfolio";
 
-export function CopyEmail() {
+export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -17,7 +16,7 @@ export function CopyEmail() {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(socialLinks.email);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       setFailed(false);
       if (timer.current) clearTimeout(timer.current);

@@ -4,17 +4,19 @@ export const socialLinks = {
   github: "https://github.com/zxTomw",
 };
 
-interface PortfolioProject {
+export interface PortfolioProject {
   id: string;
-  image?: string;
+  image?: string | null;
+  imageAlt?: string;
   title: string;
   category: string;
   number: string;
-  github: string;
+  github?: string | null;
+  gitlab?: string | null;
   description: string;
   techStack: string[];
-  detail: string;
-  theme: "ragbox" | "robot" | "goose" | "notes" | "chess";
+  detail?: string;
+  theme: "ragbox" | "robot" | "goose" | "notes" | "chess" | "general";
   caption: string;
 }
 

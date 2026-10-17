@@ -18,7 +18,10 @@ const resolvePublicAsset = (assetPath: string) => {
   return path.resolve(projectRoot, "public", sanitized);
 };
 
-async function getOrCreateMedia(payload: Awaited<ReturnType<typeof getPayload>>, imagePath: string) {
+async function getOrCreateMedia(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  imagePath: string,
+) {
   const localFilePath = resolvePublicAsset(imagePath);
   if (!fs.existsSync(localFilePath)) {
     return null;
@@ -55,63 +58,87 @@ async function getOrCreateMedia(payload: Awaited<ReturnType<typeof getPayload>>,
 async function seed() {
   const payload = await getPayload({ config });
 
-  await payload.updateGlobal({
-    slug: "site-settings",
-    data: {
-      ...siteSeedData,
-      _status: "published",
-    },
-    overrideAccess: true,
-  });
-
-  for (let index = 0; index < projectSeedData.length; index += 1) {
-    const project = projectSeedData[index];
-    const existing = await payload.find({
-      collection: "projects",
-      where: {
-        slug: {
-          equals: project.slug,
-        },
-      },
-      limit: 1,
+  try {
+    const settings = await payload.findGlobal({
+      slug: "site-settings",
+      draft: false,
       overrideAccess: true,
     });
 
-    const media = project.image ? await getOrCreateMedia(payload, project.image) : null;
+    if (!settings.email || !settings.linkedin || !settings.github) {
+      await payload.updateGlobal({
+        slug: "site-settings",
+        data: {
+          email: settings.email || siteSeedData.email,
+          linkedin: settings.linkedin || siteSeedData.linkedin,
+          github: settings.github || siteSeedData.github,
+          _status: "published",
+        },
+        overrideAccess: true,
+      });
+    }
 
-    const projectData = {
-      title: project.title,
-      slug: project.slug,
-      description: project.description,
-      github: project.github,
-      gitlab: project.gitlab,
-      techStack: project.techStack.map((name) => ({ name })),
-      sortOrder: index,
-      image: media?.id ?? null,
-      _status: "published" as const,
-    };
-
-    if (existing.docs[0]) {
-      await payload.update({
+    for (let index = 0; index < projectSeedData.length; index += 1) {
+      const project = projectSeedData[index];
+      const existing = await payload.find({
         collection: "projects",
-        id: existing.docs[0].id,
+        where: {
+          slug: {
+            equals: project.slug,
+          },
+        },
+        limit: 1,
+        overrideAccess: true,
+      });
+
+      const existingImage = existing.docs[0]?.image;
+      const existingImageId =
+        existingImage && typeof existingImage === "object"
+          ? existingImage.id
+          : existingImage;
+      const media =
+        !existingImageId && project.image
+          ? await getOrCreateMedia(payload, project.image)
+          : null;
+
+      const projectData = {
+        title: project.title,
+        slug: project.slug,
+        description: project.description,
+        github: project.github,
+        gitlab: project.gitlab,
+        techStack: project.techStack.map((name) => ({ name })),
+        sortOrder: index === 0 ? -10 : index * 10,
+        image: existingImageId ?? media?.id ?? null,
+        _status: "published" as const,
+      };
+
+      if (existing.docs[0]) {
+        await payload.update({
+          collection: "projects",
+          id: existing.docs[0].id,
+          data: projectData,
+          overrideAccess: true,
+        });
+        continue;
+      }
+
+      await payload.create({
+        collection: "projects",
         data: projectData,
         overrideAccess: true,
       });
-      continue;
     }
 
-    await payload.create({
-      collection: "projects",
-      data: projectData,
-      overrideAccess: true,
-    });
+    console.log("Payload seed complete.");
+  } finally {
+    await payload.destroy();
   }
-
-  console.log("Payload seed complete.");
 }
 
-seed().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+seed()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

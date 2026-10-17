@@ -374,7 +374,6 @@ export interface SiteSetting {
   email: string;
   linkedin: string;
   github: string;
-  resumeUrl: string;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -387,7 +386,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   linkedin?: T;
   github?: T;
-  resumeUrl?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

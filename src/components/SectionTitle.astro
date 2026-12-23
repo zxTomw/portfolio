@@ -7,7 +7,7 @@ const { id, kind } = Astro.props;
 const count = kind === "work" ? 9 : 12;
 ---
 
-<h2 id={id}>
+<h2 id={id} data-motif={kind}>
   <svg
     aria-hidden="true"
     viewBox="-20 -20 40 40"
@@ -27,3 +27,31 @@ const count = kind === "work" ? 9 : 12;
   </svg>
   <slot />
 </h2>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const title of document.querySelectorAll<HTMLElement>("h2[data-motif]")) {
+    const strokes = title.querySelectorAll<SVGGraphicsElement>("svg > *");
+    // Turn each outline just far enough to land back on its starting shape.
+    const turn = title.dataset.motif === "about" ? 360 : title.dataset.motif === "work" ? -90 : 180;
+    let animations: Animation[] = [];
+
+    function play() {
+      if (reducedMotion.matches || animations.some((a) => a.playState === "running")) return;
+      animations = Array.from(strokes, (stroke, i) =>
+        stroke.animate(
+          [
+            { rotate: "0deg", scale: 1 },
+            { rotate: `${turn / 2}deg`, scale: 0.72 },
+            { rotate: `${turn}deg`, scale: 1 },
+          ],
+          { duration: 1100, delay: i * 36, easing: "cubic-bezier(.42, 0, .22, 1)" },
+        ),
+      );
+    }
+
+    title.addEventListener("pointerenter", play);
+    reducedMotion.addEventListener("change", () => animations.forEach((a) => a.cancel()));
+  }
+</script>

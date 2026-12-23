@@ -270,6 +270,7 @@ section:not(.hero) {
   border-bottom: 1px solid var(--rule);
 }
 h2 {
+  width: fit-content;
   gap: 0.39em;
   font-weight: 510;
   font-size: clamp(32px, 2.9vw, 44px);
@@ -745,11 +746,6 @@ footer {
       transform: translateY(9px);
     }
   }
-  @keyframes turn {
-    to {
-      transform: rotate(160deg);
-    }
-  }
   .location,
   h1,
   .intro p,
@@ -766,12 +762,6 @@ footer {
   .socials,
   figcaption {
     animation-delay: 120ms;
-  }
-  @supports (animation-timeline: view()) {
-    h2 svg {
-      animation: turn linear both;
-      animation-timeline: view();
-    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

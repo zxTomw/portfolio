@@ -1,0 +1,212 @@
+---
+import "@/src/styles/site.css";
+import { experiences, projects, socialLinks } from "@/portfolio";
+import Project from "@/src/components/Project.astro";
+import Icon from "@/src/components/Icon.astro";
+import SectionTitle from "@/src/components/SectionTitle.astro";
+import Sculpture from "@/src/components/Sculpture.astro";
+import font from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+
+const title = "Tom Wang — Software Engineer";
+const description =
+  "Tom Wang is a software engineer and computer science student at the University of Waterloo. His work spans online marketplaces, robotics, and healthcare.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin="anonymous" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="location mono">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.45"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20M4 6.4q8 3 16 0M4 17.6q8-3 16 0" />
+        </svg>
+        Waterloo, ON <span id="clock"></span>
+      </div>
+      <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">
+          Contact <Icon name="external" size={15} />
+        </a>
+      </nav>
+      <button class="theme" aria-label="Dark theme" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M12 2a10 10 0 0 1 0 20z" />
+        </svg>
+      </button>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="intro">
+          <h1 id="name">
+            Tom Wang<span aria-hidden="true">.</span>
+          </h1>
+          <p>
+            Software Engineer Intern at <a href="#faire">Faire</a>.<br />
+            Computer Science at the <a href="https://uwaterloo.ca/">University of Waterloo</a>.
+          </p>
+          <div class="socials">
+            <a href={socialLinks.github}>
+              <span class="github"></span>GitHub <Icon name="external" size={14} />
+            </a>
+            <a href={socialLinks.linkedin}>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2q0-2 2-2ZM4 9v11h3V9zM5.5 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v11h3v-5.8c0-3.1 4-3.2 4 0V20h3v-6.6c0-5.6-5.1-5.5-7-3V9z"
+                />
+              </svg>
+              LinkedIn <Icon name="external" size={14} />
+            </a>
+            <a href={`mailto:${socialLinks.email}`}>
+              <Icon name="email" size={20} />
+              Email <Icon name="external" size={14} />
+            </a>
+          </div>
+        </div>
+        <Sculpture />
+      </section>
+      <section id="experience" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <SectionTitle id="experience-title" kind="experience">
+            Experience
+          </SectionTitle>
+          <button id="expand" class="sub-action">
+            <span>Expand all</span>
+            <Icon name="expand" size={16} />
+            <Icon name="collapse" size={16} />
+          </button>
+        </div>
+        {experiences.map((job, i) => (
+          <details open={i === 0} id={i === 0 ? "faire" : undefined}>
+            <summary>
+              <span class="company">{job.company}</span>
+              <span class="role">{job.role}</span>
+              <span class="date mono">{job.date}</span>
+              <Icon name="plus" size={22} />
+            </summary>
+            <div class="job-info">
+              <p>{job.description}</p>
+            </div>
+          </details>
+        ))}
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <SectionTitle id="work-title" kind="work">
+            Projects
+          </SectionTitle>
+          <a class="sub-action" href={socialLinks.github}>
+            GitHub <Icon name="external" size={15} />
+          </a>
+        </div>
+        {projects.slice(0, 3).map((project) => (
+          <Project project={project} />
+        ))}
+        <details class="archive">
+          <summary>
+            <span class="more">More projects</span>
+            <span class="less">Fewer projects</span>
+            <Icon name="plus" size={19} />
+          </summary>
+          {projects.slice(3).map((project) => (
+            <Project project={project} />
+          ))}
+          <p class="also">
+            I also built <strong>AllSet</strong>, a mobile app for finding recipes.
+          </p>
+        </details>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <SectionTitle id="about-title" kind="about">
+          About
+        </SectionTitle>
+        <div>
+          <p>
+            I like figuring out how things work, then making them a little easier to use. I’ve
+            worked on everything from factory sensors to online marketplaces.
+          </p>
+          <p>
+            Outside of work, I build things I’d like to use with friends. One helps us
+            <a href="#spinema">pick a movie</a>. Another lets us
+            <a href="#droptic">share files offline</a>.
+          </p>
+          <div class="education">
+            <a href="https://uwaterloo.ca/">
+              University of Waterloo <Icon name="external" size={16} />
+            </a>
+            <p>Bachelor of Computer Science, Co-op</p>
+            <span class="mono">Expected April 2027</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" aria-labelledby="contact-title">
+      <SectionTitle id="contact-title" kind="contact">
+        Contact
+      </SectionTitle>
+      <div class="email-row">
+        <a href={`mailto:${socialLinks.email}`}>
+          {socialLinks.email} <Icon name="external" />
+        </a>
+        <button id="copy" aria-label="Copy email address">
+          <Icon name="copy" size={21} />
+          <Icon name="check" size={21} />
+        </button>
+        <span role="status"></span>
+      </div>
+      <div class="bottom">
+        <span>© {new Date().getFullYear()} Tom Wang</span>
+        <a href={socialLinks.github}>
+          GitHub <Icon name="external" size={14} />
+        </a>
+        <a href={socialLinks.linkedin}>
+          LinkedIn <Icon name="external" size={14} />
+        </a>
+        <a href="#top" aria-label="Back to top">
+          <Icon name="up" size={20} />
+        </a>
+      </div>
+    </footer>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

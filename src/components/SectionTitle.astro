@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string;
+  kind: "experience" | "work" | "about" | "contact";
+}
+const { id, kind } = Astro.props;
+const count = kind === "work" ? 9 : 12;
+---
+
+<h2 id={id}>
+  <svg
+    aria-hidden="true"
+    viewBox="-20 -20 40 40"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.25"
+  >
+    {Array.from({ length: count }, (_, i) => {
+      const transform = `rotate(${(180 * i) / count})`;
+      if (kind === "work")
+        return <rect x="-14" y="-14" width="28" height="28" rx="3" transform={transform} />;
+      if (kind === "about") return <circle cx={i % 2 ? -8 : 8} r="11" transform={transform} />;
+      if (kind === "contact")
+        return <path d="M0 -19 Q17 0 0 19 Q-17 0 0 -19Z" transform={transform} />;
+      return <ellipse rx="7" ry="19" transform={transform} />;
+    })}
+  </svg>
+  <slot />
+</h2>

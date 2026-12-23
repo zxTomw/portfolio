@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<figure class="sculpture">
+  <canvas role="img" aria-label="A twisting blue surface drawn with intersecting loops"></canvas>
+  <figcaption>
+    <button aria-label="Previous form" id="prev">
+      <Icon name="left" />
+    </button>
+    <span class="figure-name mono" aria-live="polite" aria-atomic="true"></span>
+    <button aria-label="Next form" id="next">
+      <Icon name="right" />
+    </button>
+    <span class="divider"></span>
+    <button id="motion" aria-label="Pause animation">
+      <Icon name="pause" size={15} />
+      <Icon name="play" size={15} />
+    </button>
+  </figcaption>
+</figure>
+<script src="../scripts/sculpture.ts"></script>

@@ -1,0 +1,36 @@
+---
+const paths = {
+  external: "M5 19 19 5M6 5h13v13",
+  up: "M12 21V3m-8 8 8-8 8 8",
+  left: "M21 12H3m7-7-7 7 7 7",
+  right: "M3 12h18m-7-7 7 7-7 7",
+  plus: "M4 12h16M12 4v16",
+  pause: "M7 5h2v14H7zM15 5h2v14h-2z",
+  play: "M6 4v16l13-8z",
+  email: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 6 9-6",
+  copy: "M9 8h11v13H9z M15 5V3H4v13h2",
+  check: "m4 12 5 5L20 6",
+  expand: "M5 9l7-6 7 6M5 15l7 6 7-6",
+  collapse: "M5 3l7 6 7-6M5 21l7-6 7 6",
+};
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+---
+
+<svg
+  class={name}
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={name === "play" ? "currentColor" : "none"}
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d={paths[name]} />
+</svg>
